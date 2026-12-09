@@ -1,7 +1,7 @@
 # halfdesk-mcp
 
-Control your [Halfdesk](https://halfdesk.io) AI Suites from any MCP client: Claude Code, Claude Desktop, Cursor, Codex,
-Hermes Agent or a LangChain agent.
+Control your [Halfdesk](https://halfdesk.io) AI Suites from any MCP client: Claude Code, Claude Desktop, Cursor, Codex
+or Hermes Agent.
 
 Halfdesk is a free, open-source desktop app that turns AI workflows into AI Suites: apps with their own pages, records,
 buttons and approvals, run by your own AI on your computer. This package is the doorway between your agent and the
@@ -13,8 +13,8 @@ click in the Halfdesk app**, whatever the agent says.
 
 Docs: [halfdesk.io/docs/mcp](https://halfdesk.io/docs/mcp)
 
-**Tested with** Claude Code and Codex on Windows 11. Claude Desktop, Cursor, Hermes Agent and LangChain use the same
-stdio setup below; they haven't been tried with it yet.
+**Tested with** Claude Code and Codex on Windows 11. Claude Desktop, Cursor and Hermes Agent use the same stdio setup
+below; they haven't been tried with it yet.
 
 ## Before you start
 
@@ -76,17 +76,6 @@ mcp_servers:
   halfdesk:
     command: npx
     args: ["-y", "halfdesk-mcp@0.1.0"]
-```
-
-**LangChain**, with [`langchain-mcp-adapters`](https://github.com/langchain-ai/langchain-mcp-adapters):
-
-```python
-from langchain_mcp_adapters.client import MultiServerMCPClient
-
-client = MultiServerMCPClient({
-    "halfdesk": {"transport": "stdio", "command": "npx", "args": ["-y", "halfdesk-mcp@0.1.0"]},
-})
-tools = await client.get_tools()
 ```
 
 Check that it works:

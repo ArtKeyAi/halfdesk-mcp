@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ArtKeyAi/halfdesk-mcp",
+  "title": "Halfdesk",
+  "description": "Control your Halfdesk AI Suites from any agent: records, runs, actions and approvals.",
+  "websiteUrl": "https://halfdesk.io/docs/mcp",
+  "repository": {
+    "url": "https://github.com/ArtKeyAi/halfdesk-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "halfdesk-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

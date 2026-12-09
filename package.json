@@ -1,0 +1,44 @@
+{
+  "name": "halfdesk-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.ArtKeyAi/halfdesk-mcp",
+  "description": "Control your Halfdesk AI Suites from any MCP client: suites, records, runs, actions and approvals, in the Halfdesk app on your computer.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "halfdesk",
+    "ai-suites",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "hermes"
+  ],
+  "homepage": "https://halfdesk.io/docs/mcp",
+  "bugs": {
+    "url": "https://github.com/ArtKeyAi/halfdesk-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArtKeyAi/halfdesk-mcp.git"
+  },
+  "license": "Apache-2.0",
+  "author": "ArtKey AI (https://artkey.ai)",
+  "type": "module",
+  "bin": {
+    "halfdesk-mcp": "halfdesk-mcp.mjs"
+  },
+  "files": [
+    "halfdesk-mcp.mjs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/doorway.test.mjs",
+    "check": "node halfdesk-mcp.mjs --check"
+  }
+}

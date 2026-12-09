@@ -1,0 +1,26 @@
+name: Publish to the MCP Registry
+
+# Run by hand once the npm release is out, so the registry entry (server.json) points at a version that exists.
+# GitHub OIDC proves the io.github.ArtKeyAi namespace: no personal token.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install mcp-publisher v1.8.23 (checked against its release digest)
+        run: |
+          curl -fsSL -o mcp-publisher.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz
+          echo "d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  mcp-publisher.tar.gz" | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+      - run: node scripts/check-versions.mjs
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server.json
+        run: ./mcp-publisher publish

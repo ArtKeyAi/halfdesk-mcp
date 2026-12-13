@@ -1,5 +1,10 @@
 # halfdesk-mcp
 
+[![npm](https://img.shields.io/npm/v/halfdesk-mcp?color=cb3837)](https://www.npmjs.com/package/halfdesk-mcp)
+[![CI](https://github.com/ArtKeyAi/halfdesk-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ArtKeyAi/halfdesk-mcp/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Node.js 18+](https://img.shields.io/badge/node-%3E%3D18-339933)](https://nodejs.org)
+
 Control your [Halfdesk](https://halfdesk.io) AI Suites from any MCP client: Claude Code, Claude Desktop, Cursor, Codex
 or Hermes Agent.
 

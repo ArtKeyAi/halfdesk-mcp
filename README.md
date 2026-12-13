@@ -91,6 +91,12 @@ npx -y halfdesk-mcp@0.1.0 --check
 
 It connects once (starting Halfdesk if it's closed), says what it found, and exits.
 
+### LangChain
+
+Use [langchain-halfdesk](https://github.com/ArtKeyAi/langchain-halfdesk) (`pip install langchain-halfdesk`). It starts
+this server at a pinned version, answers Halfdesk's questions, and pauses the run while an approval waits. Guide:
+[halfdesk.io/docs/integrations/langchain](https://halfdesk.io/docs/integrations/langchain).
+
 ## What your agent can do
 
 | Tool | What it does | Read-only |

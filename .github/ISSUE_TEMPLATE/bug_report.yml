@@ -1,0 +1,37 @@
+name: Bug report
+description: Something about halfdesk-mcp doesn't work as the README says.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `npx -y halfdesk-mcp@<version> --check`
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: halfdesk-mcp 0.1.0, Halfdesk 0.1.3, Node.js 24
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP client
+      options: [Claude Code, Claude Desktop, Cursor, Codex, Hermes Agent, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true

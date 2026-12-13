@@ -23,4 +23,14 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm test
       - run: node scripts/check-versions.mjs "${GITHUB_REF_NAME#v}"
-      - run: npm publish --provenance --access public
+      # A tag for a version that is already on npm (such as v0.1.0, published before this repository) passes without
+      # publishing again.
+      - name: Publish to npm, unless this version is already there
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="${GITHUB_REF_NAME#v}"
+          if npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
+            echo "::notice::$NAME@$VERSION is already on npm; nothing to publish."
+          else
+            npm publish --provenance --access public
+          fi

@@ -81,6 +81,7 @@ mcp_servers:
   halfdesk:
     command: npx
     args: ["-y", "halfdesk-mcp@0.1.0"]
+    trust: untrusted
 ```
 
 Check that it works:

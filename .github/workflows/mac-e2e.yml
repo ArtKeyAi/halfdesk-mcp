@@ -1,0 +1,63 @@
+name: Mac end to end
+
+# A one-off check on an Apple silicon Mac: the released Halfdesk app and halfdesk-mcp from npm, in a scratch test
+# instance with a synthetic suite (scripts/mac-e2e.mjs). Runs on a push to this branch, or by hand. No secrets.
+on:
+  push:
+    branches: [mac-e2e]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Halfdesk version (a release tag without the v)
+        default: '0.1.6'
+      doorway:
+        description: halfdesk-mcp version on npm
+        default: '0.1.0'
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      APP_VERSION: ${{ inputs.app || '0.1.6' }}
+      DOORWAY_VERSION: ${{ inputs.doorway || '0.1.0' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Download Halfdesk ${{ env.APP_VERSION }} for Apple silicon, checked against its release's latest-mac.yml
+        run: |
+          base="https://github.com/ArtKeyAi/halfdesk/releases/download/v${APP_VERSION}"
+          zip="Halfdesk-${APP_VERSION}-arm64-mac.zip"
+          mkdir -p "$RUNNER_TEMP/download" && cd "$RUNNER_TEMP/download"
+          curl -fsSL -o "$zip" "$base/$zip"
+          curl -fsSL -o latest-mac.yml "$base/latest-mac.yml"
+          node -e '
+            const { createHash } = require("node:crypto"); const { readFileSync } = require("node:fs");
+            const [zip] = process.argv.slice(1);
+            const yml = readFileSync("latest-mac.yml", "utf8");
+            const block = yml.split(/\n\s*- url: /).find((part) => part.startsWith(zip));
+            const want = block && /sha512: (\S+)/.exec(block)[1];
+            const got = createHash("sha512").update(readFileSync(zip)).digest("base64");
+            if (!want || want !== got) { console.error(`sha512 mismatch for ${zip}`); process.exit(1); }
+            console.log(`sha512 matches latest-mac.yml for ${zip}`);
+          ' "$zip"
+          ditto -x -k "$zip" "$RUNNER_TEMP/app"
+          ls "$RUNNER_TEMP/app"
+      - name: halfdesk-mcp ${{ env.DOORWAY_VERSION }} from npm
+        run: npm view "halfdesk-mcp@${DOORWAY_VERSION}" version dist.integrity
+      - name: The checks
+        run: node scripts/mac-e2e.mjs "$RUNNER_TEMP/app/Halfdesk.app" "$RUNNER_TEMP/hd" "$DOORWAY_VERSION"
+      - name: Keep the app's log and the summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mac-e2e
+          path: |
+            ${{ runner.temp }}/hd/app.log
+            ${{ runner.temp }}/hd/summary.md
+          if-no-files-found: warn

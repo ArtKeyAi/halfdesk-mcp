@@ -15,6 +15,11 @@ const suites = join(root, 'suites');
 const home = join(root, 'home');
 const appLog = join(root, 'app.log');
 const connectionFile = join(data, 'agent-access.json');
+// The server runs from a folder of its own, as an agent's host starts it. Inside this repository npx would take the
+// project itself (also named halfdesk-mcp) for the package and fail with "halfdesk-mcp: command not found".
+const clientDir = join(root, 'client');
+mkdirSync(clientDir, { recursive: true });
+writeFileSync(join(clientDir, 'package.json'), '{ "name": "mac-e2e-client", "private": true }\n');
 const SUITE_ID = 'macsuite';
 const suiteFolder = join(suites, 'leads');
 
@@ -83,7 +88,7 @@ async function stopApp() {
 
 function npx(args, timeoutMs = 180_000) {
   return new Promise((resolve) => {
-    const child = spawn('npx', ['-y', `halfdesk-mcp@${version}`, ...args], { env: doorwayEnv });
+    const child = spawn('npx', ['-y', `halfdesk-mcp@${version}`, ...args], { env: doorwayEnv, cwd: clientDir });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk) => (stdout += chunk));
@@ -98,11 +103,21 @@ function npx(args, timeoutMs = 180_000) {
 
 /** One MCP session over stdio, with only what the checks need. */
 function session() {
-  const child = spawn('npx', ['-y', `halfdesk-mcp@${version}`], { env: doorwayEnv, stdio: ['pipe', 'pipe', 'pipe'] });
+  const child = spawn('npx', ['-y', `halfdesk-mcp@${version}`], { env: doorwayEnv, cwd: clientDir, stdio: ['pipe', 'pipe', 'pipe'] });
   let buffer = '';
   let stderr = '';
   let next = 1;
+  let exited = null;
   const waiting = new Map();
+  const closed = new Promise((resolve) =>
+    child.on('close', (code) => {
+      exited = code;
+      // Nothing answers any more: every call still waiting ends.
+      for (const done of waiting.values()) done({ error: { message: `the server exited (${code}): ${stderr.trim().split('\n').pop()}` } });
+      waiting.clear();
+      resolve(code);
+    }),
+  );
   child.stderr.on('data', (chunk) => (stderr += chunk));
   child.stdout.setEncoding('utf8').on('data', (chunk) => {
     buffer += chunk;
@@ -115,6 +130,7 @@ function session() {
   });
   const rpc = (method, params, timeoutMs = 180_000) =>
     new Promise((resolve) => {
+      if (exited !== null) return resolve({ error: { message: `the server exited (${exited}): ${stderr.trim().split('\n').pop()}` } });
       const id = next++;
       const timer = setTimeout(() => resolve({ error: { message: `no answer to ${method} in ${timeoutMs / 1000} s` } }), timeoutMs);
       waiting.set(id, (message) => {
@@ -143,7 +159,7 @@ function session() {
     stderr: () => stderr,
     close: () => {
       child.stdin.end();
-      return new Promise((resolve) => child.on('close', resolve));
+      return closed;
     },
   };
 }

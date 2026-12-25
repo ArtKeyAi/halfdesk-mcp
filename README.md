@@ -133,6 +133,7 @@ this server at a pinned version, answers Halfdesk's questions, and pauses the ru
 | `actions_list` | Lists a suite's actions. | yes |
 | `actions_run` | Runs an action. | |
 | `imports_start` | Creates a suite from a folder, a GitHub URL or an MCP server. | |
+| `imports_convert` | Has an agent on your computer turn a source into a suite, for an import that needs one (it takes a few minutes and uses tokens). New in Halfdesk 0.1.6. | |
 | `imports_get` | Reads an import. | yes |
 | `imports_accept` | Accepts an import, in Manual mode. | |
 | `approvals_check` | Checks something that waits for a click in Halfdesk. | yes |

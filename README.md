@@ -18,13 +18,6 @@ click in the Halfdesk app**, whatever the agent says.
 
 Docs: [halfdesk.io/docs/mcp](https://halfdesk.io/docs/mcp)
 
-**Tested with** Claude Code and Codex on Windows 11. On a Mac (Apple silicon, macOS 26), `npx -y halfdesk-mcp@0.1.0`
-from npm was tested end to end against Halfdesk 0.1.6 by a script on GitHub's macOS runner: refused while the setting is
-off; then it connects, lists the tools, writes and reads a record, holds a delete for a click in Halfdesk, and starts
-Halfdesk when it's closed ([the run](https://github.com/ArtKeyAi/halfdesk-mcp/actions/runs/51845853352)). No agent app
-was tried on the Mac. Claude Desktop, Cursor and Hermes Agent use the same stdio setup below; they haven't been tried
-with it yet.
-
 ## Before you start
 
 1. Install [Halfdesk](https://halfdesk.io) and open it once.

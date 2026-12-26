@@ -1,6 +1,6 @@
 {
   "name": "halfdesk-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "io.github.ArtKeyAi/halfdesk-mcp",
   "description": "Control your Halfdesk AI Suites from any MCP client: suites, records, runs, actions and approvals, in the Halfdesk app on your computer.",
   "keywords": [

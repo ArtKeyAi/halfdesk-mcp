@@ -2,6 +2,14 @@
 
 Every release of `halfdesk-mcp`, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.1.1 — 2026-12-26
+
+A documentation release: the server works the same as 0.1.0.
+
+- **The README on npm is current:** a shorter introduction, all 31 tools in the table, setup for LangChain agents, and
+  `trust: untrusted` in the manual Hermes setup.
+- **`server.json`** has Halfdesk's icons, and a description that names the clients.
+
 ## 0.1.0 — 2026-12-10
 
 The first release.

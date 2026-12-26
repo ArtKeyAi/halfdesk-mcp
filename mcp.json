@@ -4,7 +4,7 @@
     "halfdesk": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "halfdesk-mcp@0.1.0"]
+      "args": ["-y", "halfdesk-mcp@0.1.1"]
     }
   }
 }

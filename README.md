@@ -34,18 +34,18 @@ ships inside the app, so it needs no Node.js and always matches your Halfdesk ve
 
 ### By hand, with Node.js 18 or later
 
-The server runs as `npx -y halfdesk-mcp@0.1.0` over stdio. Pin the exact version, as below.
+The server runs as `npx -y halfdesk-mcp@0.1.1` over stdio. Pin the exact version, as below.
 
 **Claude Code**
 
 ```sh
-claude mcp add halfdesk --scope user -- npx -y halfdesk-mcp@0.1.0
+claude mcp add halfdesk --scope user -- npx -y halfdesk-mcp@0.1.1
 ```
 
 On Windows, if Claude Code can't start `npx`, wrap it in `cmd /c`:
 
 ```sh
-claude mcp add halfdesk --scope user -- cmd /c npx -y halfdesk-mcp@0.1.0
+claude mcp add halfdesk --scope user -- cmd /c npx -y halfdesk-mcp@0.1.1
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`~/.cursor/mcp.json`)
@@ -55,20 +55,20 @@ claude mcp add halfdesk --scope user -- cmd /c npx -y halfdesk-mcp@0.1.0
   "mcpServers": {
     "halfdesk": {
       "command": "npx",
-      "args": ["-y", "halfdesk-mcp@0.1.0"]
+      "args": ["-y", "halfdesk-mcp@0.1.1"]
     }
   }
 }
 ```
 
-On Windows, if the client can't start `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "halfdesk-mcp@0.1.0"]`.
+On Windows, if the client can't start `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "halfdesk-mcp@0.1.1"]`.
 
 **Codex** (`~/.codex/config.toml`)
 
 ```toml
 [mcp_servers.halfdesk]
 command = "npx"
-args = ["-y", "halfdesk-mcp@0.1.0"]
+args = ["-y", "halfdesk-mcp@0.1.1"]
 ```
 
 **Hermes Agent** (`~/.hermes/config.yaml`)
@@ -77,14 +77,14 @@ args = ["-y", "halfdesk-mcp@0.1.0"]
 mcp_servers:
   halfdesk:
     command: npx
-    args: ["-y", "halfdesk-mcp@0.1.0"]
+    args: ["-y", "halfdesk-mcp@0.1.1"]
     trust: untrusted
 ```
 
 Check that it works:
 
 ```sh
-npx -y halfdesk-mcp@0.1.0 --check
+npx -y halfdesk-mcp@0.1.1 --check
 ```
 
 It connects once (starting Halfdesk if it's closed), says what it found, and exits.

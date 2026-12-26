@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 const CONNECTION_FILE = 'agent-access.json';
 /** How long to wait for the app to start when it was closed. */
 const START_MS = 45_000;

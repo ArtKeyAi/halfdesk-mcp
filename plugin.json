@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "halfdesk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Control your Halfdesk AI Suites from your agent: read and write records, start and stop runs and actions, undo a run, and change suites, in the Halfdesk app on your computer. Spending money, deleting, and changes to gates, keys, domains or MCP servers always wait for a click in Halfdesk.",
   "author": {
     "name": "ArtKey AI",
